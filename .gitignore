@@ -1,0 +1,27 @@
+# Keep backups, build products and unrelated files outside the source list.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!TRIAL.md
+!USB.md
+!build.py
+!bcl.py
+!patch.py
+!test_build.py
+!/src/
+!/src/control.c
+!/src/control.ld
+!/src/display.S
+!/src/exit.S
+!/src/geometry.S
+!/src/layers.S
+!/src/layout.txt
+!/src/photo.S
+!/src/rate.S
+!/src/remount.S
+!/src/session.c
+!/src/session.ld
+!/src/setup.S
+!/src/storage.S
+!/src/storage.ld
