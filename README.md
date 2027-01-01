@@ -1,22 +1,18 @@
-# ADS-V06 USB microscope firmware mod for three-screen viewing
+# ADS-V06 USB microscope — G10E firmware results
 
-The original firmware turned the LCD blue in USB camera mode. Manual focusing meant waiting for the Mac preview to catch up. Connecting an HDMI monitor also disabled the LCD preview.
+**The built-in LCD, HDMI monitor and Mac show live video simultaneously.** You can focus by hand using the LCD while the other two screens show the same scene.
 
-**G10E shows live video on all three screens at once.** You can focus using the LCD while the HDMI monitor and Mac show the same scene.
-
-## Firmware changes
-
-| Build | What changed |
+| Feature | G10E result |
 | --- | --- |
-| G2–G3 | Re-enabled LCD refresh during USB streaming. The firmware waits for frames to advance before hiding the blue overlay. |
-| G4–G9 | Added USB clock sync, switching between video and microSD access, and three MJPEG quality settings. Separated the full-width photo preview from the saved image dimensions. |
-| G10 | Kept the LCD on display controller IDE1 and routed HDMI to IDE2. The drawing routine takes one frame, scales it for both displays, and releases it once. |
-| G10B | HDMI showed a menu over blue while the LCD and Mac showed video. The HDMI output had its own overlay, so the firmware now controls both overlays independently. |
-| G10C–G10D | Fixed a 90° menu rotation by keeping the LCD’s rotated menu buffer and using the original, unrotated buffer for HDMI. |
-| G10E | Fixed the sideways shutdown image by basing rotation on the display that actually receives the image. |
+| Three-screen preview | All three screens tracked a moving target in the same orientation. |
+| USB video | The Mac received 1920 × 1080 MJPEG. Three quality presets are available at this resolution. |
+| Display orientation | Menus appeared upright on both the LCD and HDMI monitor. The LCD shutdown image was also upright. |
+| Photo mode | The preview fills the LCD at the tested photo setting. |
+| Clock and storage | USB supports clock synchronization and microSD access. Card access pauses video. |
+| Startup | G10E boots from onboard flash without a startup file on the microSD card. |
 
-## Verification
+## Test conditions and limitations
 
-We disabled both the temporary boot file and the update file on the microSD card. With HDMI connected at power-on, the microscope booted G10E from onboard flash. All three screens tracked a moving target. Both menus and the LCD shutdown image were upright. The Mac received 1080p MJPEG, with intermittent USB and decoding errors.
+Results apply to one ADS-V06 microscope with the HDMI monitor connected and powered on before startup. HDMI hot-plugging during USB capture is unsupported.
 
-*Independent modification of one ADS-V06 board originally running `ADS-210926V1.2`. G2 through G10E are project build labels.*
+Two one-minute Mac previews averaged **21.06 fps** and **29.88 fps** at the same high-quality setting. The longest gap between frames was **2.05 seconds**. Intermittent USB transfer and MJPEG decoding errors remain.
